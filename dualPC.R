@@ -290,7 +290,7 @@ dual_pc <- function(cor_mat, N, alpha, ord_ind = TRUE, skeleton = FALSE, pattern
     done_flag <- TRUE
     ord <- ord + 1
     edges <- which(G_cur == 1, arr.ind = TRUE)
-    for (ii in 1:nrow(edges)) {
+    for (ii in seq_len(nrow(edges))) {
       x <- edges[ii, 1]
       y <- edges[ii, 2]
       S <- Find_Nbhd(G_cur, x, y)
@@ -338,7 +338,7 @@ dual_pc <- function(cor_mat, N, alpha, ord_ind = TRUE, skeleton = FALSE, pattern
           }
           if (ord < nbhd_size/2 && test_flag == TRUE) {
             # dual test as well
-            if (is.null(min_ESS) || (N--nbhd_size+ord-3 >= min_ESS)) {
+            if (is.null(min_ESS) || (N-nbhd_size+ord-3 >= min_ESS)) {
               rho <- Compute_rho(p_mat[c(1, 2, cond_set), c(1, 2, cond_set)])
               test_flag <- Fztest(rho, N-nbhd_size+ord, T_p, exact)
             }
